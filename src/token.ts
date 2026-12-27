@@ -17,7 +17,8 @@ const PATTERN_KEYS: Record<string, string> = Object.fromEntries(
 );
 
 export function seedToToken(seed: string): string {
-  return fnv1a(seed, { size: 128 }).toString(16).padStart(32, '0').slice(0, 17);
+  const hash = fnv1a(seed, { size: 128 }).toString(16).padStart(32, '0');
+  return `${hash.slice(0, 11)}ff${hash.slice(11, 17)}ff`;
 }
 
 export function randomToken(): string {
@@ -30,8 +31,8 @@ export function tokenToGrid(token: string): IdenticonGrid {
       { length: 5 },
       (_, i) => ROW_PATTERNS[parseInt(token.charAt(i), 16) % 8]
     ) as IdenticonGrid['rows'],
-    fg: `#${token.slice(5, 11)}`,
-    bg: `#${token.slice(11, 17)}`,
+    fg: `#${token.slice(5, 13)}`,
+    bg: `#${token.slice(13, 21)}`,
   };
 }
 
