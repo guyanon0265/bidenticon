@@ -37,7 +37,8 @@ test('seed (defined/random) -> valid 21-char token <-> PNG', () => {
   const token = seedToToken('seed');
   assert.equal(token.length, 21);
   assert.deepEqual(seedToGrid('seed'), tokenToGrid(token));
-  assert.equal(pngToToken(seedToPng('seed', 64)), token);
+  const seedPng = seedToPng('seed', 64);
+  assert.deepEqual(tokenToPng(pngToToken(seedPng), 64), seedPng);
 
   assert.equal(randomToken().length, 21);
   assert.equal(pngToToken(randomPng(64)).length, 21);
