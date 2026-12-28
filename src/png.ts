@@ -25,7 +25,7 @@ export function gridToPng(grid: IdenticonGrid, size = 256): Uint8Array {
       pixels.set(cell === 'x' ? fg : bg, i * 4);
     });
 
-  const img = new Image(5, 5, { data: pixels }).resize({
+  const img = new Image(5, 5, { data: pixels, colorModel: 'RGBA' }).resize({
     width: size,
     height: size,
     interpolationType: 'nearest',
@@ -35,14 +35,12 @@ export function gridToPng(grid: IdenticonGrid, size = 256): Uint8Array {
 }
 
 export function pngToGrid(bytes: Uint8Array): IdenticonGrid {
-  const img = decode(bytes).convertColor('RGBA').resize({
-    width: 5,
-    height: 5,
-    interpolationType: 'nearest',
+  const img = decode(bytes).convertColor('RGBA');
+  const hexes = Array.from({ length: 25 }, (_, i) => {
+    const col = Math.floor((((i % 5) + 0.5) * img.width) / 5);
+    const row = Math.floor(((Math.floor(i / 5) + 0.5) * img.height) / 5);
+    return rgbaToHex(img.getPixel(col, row) as Rgba);
   });
-  const hexes = Array.from({ length: 25 }, (_, i) =>
-    rgbaToHex(img.getPixelByIndex(i) as Rgba)
-  );
 
   const [bg, fg = bg] = [...new Set(hexes)] as [string, string?];
   const rows = [0, 5, 10, 15, 20].map((start) =>
