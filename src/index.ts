@@ -14,3 +14,11 @@ export {
   tokenToGrid,
 } from './token.js';
 export type { IdenticonGrid } from './types.js';
+export {
+  dataUriToPng,
+  dataUriToToken,
+  pngToDataUri,
+  randomDataUri,
+  seedToDataUri,
+  tokenToDataUri,
+} from './uri.js';
