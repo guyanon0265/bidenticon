@@ -1,7 +1,7 @@
 {
   "name": "bidenticon",
   "version": "1.0.0",
-  "description": "",
+  "description": "A bi-directional 5x5 identicon generator",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -13,12 +13,17 @@
   "files": [
     "dist"
   ],
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
   "scripts": {
     "format": "pnpm biome format --write .",
     "lint": "pnpm biome lint --write .",
     "check": "pnpm biome check --write .",
     "build": "tsc",
-    "prepublishOnly": "pnpm build"
+    "test": "pnpm build && node --test test/index.test.ts",
+    "prepublishOnly": "pnpm test"
   },
   "keywords": [
     "identicon"
