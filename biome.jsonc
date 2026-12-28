@@ -31,7 +31,10 @@
         "noUndeclaredVariables": "off",
         // JS: "error"
         "noUnresolvedImports": "off",
-        "useImportExtensions": "error"
+        "useImportExtensions": {
+          "level": "error",
+          "options": { "forceJsExtensions": true }
+        }
       },
       "suspicious": {
         "noConsole": "off"

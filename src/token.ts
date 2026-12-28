@@ -1,5 +1,5 @@
 import fnv1a from '@sindresorhus/fnv1a';
-import type { IdenticonGrid } from './types.ts';
+import type { IdenticonGrid } from './types.js';
 
 const ROW_PATTERNS: Record<number, string> = {
   0: 'ooooo',

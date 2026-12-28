@@ -1,6 +1,6 @@
 import { decode, encodePng, Image } from 'image-js';
-import { gridToToken, randomToken, seedToGrid, tokenToGrid } from './token.ts';
-import type { IdenticonGrid } from './types.ts';
+import { gridToToken, randomToken, seedToGrid, tokenToGrid } from './token.js';
+import type { IdenticonGrid } from './types.js';
 
 type Rgba = [number, number, number, number];
 
