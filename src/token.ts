@@ -18,7 +18,11 @@ const PATTERN_KEYS: Record<string, string> = Object.fromEntries(
 
 export function seedToToken(seed: string): string {
   const hash = fnv1a(seed, { size: 128 }).toString(16).padStart(32, '0');
-  return `${hash.slice(0, 11)}ff${hash.slice(11, 17)}ff`;
+  const rows = Array.from(
+    { length: 5 },
+    (_, i) => parseInt(hash.charAt(i), 16) % 8
+  ).join('');
+  return `${rows}${hash.slice(5, 11)}ff${hash.slice(11, 17)}ff`;
 }
 
 export function randomToken(): string {
