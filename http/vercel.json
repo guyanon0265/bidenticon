@@ -2,15 +2,15 @@
   "rewrites": [
     {
       "source": "/random.png",
-      "destination": "/api/identicon?random"
+      "destination": "/api/endpoint?random"
     },
     {
       "source": "/token/:token.png",
-      "destination": "/api/identicon?token=:token"
+      "destination": "/api/endpoint?token=:token"
     },
     {
       "source": "/:seed.png",
-      "destination": "/api/identicon?seed=:seed"
+      "destination": "/api/endpoint?seed=:seed"
     }
   ]
 }
