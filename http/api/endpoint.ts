@@ -1,9 +1,5 @@
 import { Identicon } from 'bidenticon';
 
-export const config = {
-  runtime: 'edge',
-};
-
 export default {
   fetch(req: Request): Response {
     if (req.method !== 'GET') {
