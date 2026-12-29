@@ -1,24 +1,7 @@
-export {
-  gridToPng,
-  pngToGrid,
-  pngToToken,
-  randomPng,
-  seedToPng,
-  tokenToPng,
-} from './png.js';
-export {
-  gridToToken,
-  randomToken,
-  seedToGrid,
-  seedToToken,
-  tokenToGrid,
-} from './token.js';
-export type { IdenticonGrid } from './types.js';
-export {
-  dataUriToPng,
-  dataUriToToken,
-  pngToDataUri,
-  randomDataUri,
-  seedToDataUri,
-  tokenToDataUri,
-} from './uri.js';
+export { Identicon } from './identicon.js';
+export { isProperToken, isValidToken, normalizeToken } from './token.js';
+export type {
+  IdenticonGrid,
+  IdenticonRow,
+  IdenticonToken,
+} from './types.js';
