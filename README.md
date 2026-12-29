@@ -36,3 +36,21 @@ A DataURI format is available for use in web development:
   img.src = Identicon.fromSeed('example').toDataUri();
 </script>
 ```
+
+### HTTP API
+
+Query the endpoint `https://bidenticon-http.vercel.app` with the following paths:
+
+| Path                 | Generates            |
+| :------------------- | :------------------- |
+| `/random.png`        | random on reload     |
+| `/token/[token].png` | from the given token |
+| `/[seed].png`        | from the given seed  |
+
+---
+
+![Random bidenticon](https://bidenticon-http.vercel.app/random.png?size=64&n=1)
+![Random bidenticon](https://bidenticon-http.vercel.app/random.png?size=64&n=2)
+![Random bidenticon](https://bidenticon-http.vercel.app/random.png?size=64&n=3)
+![Random bidenticon](https://bidenticon-http.vercel.app/random.png?size=64&n=4)
+![Random bidenticon](https://bidenticon-http.vercel.app/random.png?size=64&n=5)
