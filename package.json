@@ -17,6 +17,7 @@
     "type": "git",
     "url": "https://github.com/guyanon0265/bidenticon.git"
   },
+  "homepage": "https://guyanon0265.github.io/bidenticon/",
   "scripts": {
     "format": "pnpm biome format --write .",
     "lint": "pnpm biome lint --write .",
