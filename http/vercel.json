@@ -1,1 +1,16 @@
-{}
+{
+  "rewrites": [
+    {
+      "source": "/random.png",
+      "destination": "/api/identicon?random"
+    },
+    {
+      "source": "/token/:token.png",
+      "destination": "/api/identicon?token=:token"
+    },
+    {
+      "source": "/:seed.png",
+      "destination": "/api/identicon?seed=:seed"
+    }
+  ]
+}
