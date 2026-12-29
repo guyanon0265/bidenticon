@@ -1,2 +1,5 @@
+packages:
+  - "."
+  - "http"
 allowBuilds:
   skia-canvas: true
