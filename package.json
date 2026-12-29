@@ -38,6 +38,7 @@
   },
   "packageManager": "pnpm@12.31.0",
   "type": "module",
+  "sideEffects": false,
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
     "@types/node": "^26.6.12",
