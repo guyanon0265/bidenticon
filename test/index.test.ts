@@ -1,83 +1,38 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {
-  dataUriToPng,
-  dataUriToToken,
-  gridToToken,
-  pngToDataUri,
-  pngToGrid,
-  pngToToken,
-  randomDataUri,
-  randomPng,
-  randomToken,
-  seedToDataUri,
-  seedToGrid,
-  seedToPng,
-  seedToToken,
-  tokenToDataUri,
-  tokenToGrid,
-  tokenToPng,
-} from '../dist/index.js';
+import { Identicon, isProperToken, normalizeToken } from '../dist/index.js';
 
-test('token <-> grid', () => {
-  const token = '323232200ffff101515ff';
-  const grid = tokenToGrid(token);
+test('seed and random conversion to URI and back', () => {
+  for (const seed of ['alice', 'bob', 'charlie', 'satoshi']) {
+    const icon = Identicon.fromSeed(seed);
+    assert.ok(isProperToken(icon.toToken()));
+    assert.equal(
+      Identicon.fromDataUri(icon.toDataUri(64)).toToken(),
+      icon.toToken()
+    );
+  }
 
-  assert.deepEqual(grid, {
-    rows: ['oxxxo', 'oxoxo', 'oxxxo', 'oxoxo', 'oxxxo'],
-    fg: '#2200ffff',
-    bg: '#101515ff',
-  });
-  assert.equal(gridToToken(grid), token);
+  for (let i = 0; i < 10; i++) {
+    const icon = Identicon.random();
+    assert.equal(Identicon.fromPng(icon.toPng(64)).toToken(), icon.toToken());
+  }
 });
 
-test('PNG <-> token: opaque and transparent', () => {
-  const opaqueToken = '323232200ffff101515ff';
-  const transparentToken = '323232200ffff00000000';
-
-  assert.equal(pngToToken(tokenToPng(opaqueToken)), opaqueToken);
-  assert.equal(pngToToken(tokenToPng(transparentToken)), transparentToken);
-});
-
-test('seed (defined/random) -> valid 21-char token <-> PNG', () => {
-  const token = seedToToken('seed');
-  assert.equal(token.length, 21);
-  assert.deepEqual(seedToGrid('seed'), tokenToGrid(token));
-  const seedPng = seedToPng('seed', 64);
-  assert.deepEqual(tokenToPng(pngToToken(seedPng), 64), seedPng);
-
-  assert.equal(randomToken().length, 21);
-  assert.equal(pngToToken(randomPng(64)).length, 21);
-});
-
-test('blank row decode', () => {
-  const blank = '000002200ffff101515ff';
-  const decoded = pngToGrid(tokenToPng(blank, 32));
-  assert.deepEqual(decoded.rows, ['ooooo', 'ooooo', 'ooooo', 'ooooo', 'ooooo']);
-});
-
-test('Data URI <-> PNG <-> token', () => {
-  const opaqueToken = '323232200ffff101515ff';
-  const transparentToken = '323232200ffff00000000';
-
-  const uri = tokenToDataUri(opaqueToken, 64);
-  assert.ok(uri.startsWith('data:image/png;base64,'));
-  assert.deepEqual(dataUriToPng(uri), tokenToPng(opaqueToken, 64));
-  assert.equal(dataUriToToken(uri), opaqueToken);
+test('normalization edge cases', () => {
+  const proper = '372451ea125ff1a1a9dff';
+  const inverted = '405321a1a9dff1ea125ff';
+  assert.equal(normalizeToken(inverted), proper);
+  assert.deepEqual(
+    Identicon.fromToken(proper).toPng(32),
+    Identicon.fromToken(inverted).toPng(32)
+  );
 
   assert.equal(
-    dataUriToToken(tokenToDataUri(transparentToken, 64)),
-    transparentToken
+    Identicon.fromToken('000002200ffff101515ff').toToken(),
+    '00000101515ff101515ff'
   );
-
-  const seedUri = seedToDataUri('seed', 64);
-  assert.equal(seedUri, pngToDataUri(seedToPng('seed', 64)));
-  assert.deepEqual(
-    tokenToPng(dataUriToToken(seedUri), 64),
-    seedToPng('seed', 64)
+  assert.equal(
+    Identicon.fromToken('777772200ffff101515ff').toToken(),
+    '000002200ffff2200ffff'
   );
-
-  const randUri = randomDataUri(64);
-  assert.ok(randUri.startsWith('data:image/png;base64,'));
-  assert.equal(dataUriToToken(randUri).length, 21);
 });
