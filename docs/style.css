@@ -1,0 +1,83 @@
+body {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  max-width: 480px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  line-height: 1.5;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 {
+  margin: 0;
+}
+button {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+button:hover {
+  background: #f5f5f5;
+}
+.preview {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+img {
+  width: 128px;
+  height: 128px;
+  image-rendering: pixelated;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+.hint {
+  color: #555;
+  font-size: 0.875rem;
+  margin: 0.25rem 0 0;
+}
+input {
+  width: 100%;
+  padding: 0.5rem;
+  font-family: monospace;
+  font-size: 1rem;
+  box-sizing: border-box;
+  margin-top: 0.25rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.error {
+  color: #c00;
+  font-size: 0.875rem;
+  min-height: 1.25rem;
+}
+.breakdown {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  font-family: monospace;
+  font-size: 0.85rem;
+  margin-top: 0.45rem;
+}
+.part {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+}
+.part span {
+  display: block;
+  font-family: system-ui, sans-serif;
+  font-size: 0.7rem;
+  color: #666;
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bidenticon demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>bidenticon</h1>
+    <a href="./gallery/">Gallery</a>
+  </header>
+
+  <p>Enter a seed or paste a 21-character token to generate a bidenticon. Upload a PNG to construct its token.</p>
+
+  <div class="preview">
+    <img id="avatar" alt="Generated bidenticon" />
+    <div>
+      <button id="randomBtn" type="button">Randomize</button>
+      <button id="downloadBtn" type="button">Download PNG</button>
+    </div>
+  </div>
+
+  <label for="seedInput">Seed</label>
+  <input id="seedInput" type="text" value="example" />
+
+  <label for="tokenInput">Token</label>
+  <p class="hint">Encodes the 5x5 grid layout and foreground/background colors</p>
+  <input id="tokenInput" type="text" maxlength="21" />
+  <div id="tokenBreakdown" class="breakdown"></div>
+  <div id="status" class="error"></div>
+
+  <label for="fileInput">Decode from PNG</label>
+  <input id="fileInput" type="file" accept="image/png" />
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
