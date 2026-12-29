@@ -3,3 +3,5 @@ packages:
   - "http"
 allowBuilds:
   skia-canvas: true
+minimumReleaseAgeExclude:
+  - bidenticon@1.0.1

@@ -202,6 +202,12 @@ importers:
         specifier: ^7.1.2
         version: 7.1.2
 
+  http:
+    dependencies:
+      bidenticon:
+        specifier: ^1.0.1
+        version: 1.0.1(debug@4.4.3)
+
 packages:
 
   '@biomejs/biome@2.6.12':
@@ -409,6 +415,9 @@ packages:
   agent-base@7.1.4:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
     engines: {node: '>= 14'}
+
+  bidenticon@1.0.1:
+    resolution: {integrity: sha512-Cbn095WSwILm8iyZbSBMB9zRQzpMbk/sbovNiKextzQgMU8Tj2kTbHjN5mGNCEOnCRsCSJf7uadWXRQ+74MlEQ==}
 
   binary-search@1.3.6:
     resolution: {integrity: sha512-nbE1WxOTTrUWIfsfZ4aHGYu5DOuNkbxGokjV6Z2kxfJK3uaAb8zNK1muzOeipoLHZjInT4Br88BHpzevc681xA==}
@@ -709,6 +718,14 @@ snapshots:
 
   agent-base@7.1.4:
     optional: true
+
+  bidenticon@1.0.1(debug@4.4.3):
+    dependencies:
+      '@sindresorhus/fnv1a': 4.0.0
+      image-js: 1.7.1(debug@4.4.3)
+    transitivePeerDependencies:
+      - debug
+      - supports-color
 
   binary-search@1.3.6: {}
 
