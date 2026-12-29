@@ -49,6 +49,15 @@
       "trailingCommas": "es5"
     }
   },
+  "html": {
+    "formatter": {
+      "enabled": true,
+      "lineWidth": 140,
+      "whitespaceSensitivity": "strict",
+      "bracketSameLine": true,
+      "attributePosition": "auto"
+    }
+  },
   "assist": {
     "enabled": true,
     "actions": {

@@ -27,7 +27,7 @@ const token = Identicon.fromPng(png).toToken();
 A DataURI format is available for use in web development:
 
 ```html
-<img id="avatar" />
+<img id="avatar">
 
 <script type="module">
   import { Identicon } from 'bidenticon';
