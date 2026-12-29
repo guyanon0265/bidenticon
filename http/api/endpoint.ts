@@ -12,8 +12,8 @@ export default {
     const url = new URL(req.url);
 
     const random = url.searchParams.has('random');
-    const seed = url.searchParams.get('seed')?.replace(/\.png$/i, '');
-    const token = url.searchParams.get('token')?.replace(/\.png$/i, '');
+    const seed = url.searchParams.get('seed');
+    const token = url.searchParams.get('token');
 
     if (!random && !seed && !token) {
       return new Response('Provide args random, seed, or token', {
