@@ -77,6 +77,6 @@ export function dataUriToGrid(uri: string): IdenticonGrid {
     throw new Error('Invalid PNG data URI');
   }
   const base64 = uri.slice(PNG_DATA_URI_PREFIX.length);
-  const bytes = Uint8Array.fromBase64(base64, { alphabet: 'base64url' });
+  const bytes = Uint8Array.fromBase64(base64, { alphabet: 'base64' });
   return pngToGrid(bytes);
 }
