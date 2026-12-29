@@ -1,7 +1,7 @@
 {
   "name": "bidenticon",
   "version": "1.0.0",
-  "description": "A bi-directional 5x5 identicon generator",
+  "description": "A bi-directional 5x5 identicon generator library",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
