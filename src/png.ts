@@ -68,8 +68,7 @@ export function pngToGrid(bytes: Uint8Array): IdenticonGrid {
 
 export function gridToDataUri(grid: IdenticonGrid, size = 256): string {
   const bytes = gridToPng(grid, size);
-  const base64 = Uint8Array.from(bytes).toBase64();
-  return `${PNG_DATA_URI_PREFIX}${base64}`;
+  return `${PNG_DATA_URI_PREFIX}${bytes.toBase64()}`;
 }
 
 export function dataUriToGrid(uri: string): IdenticonGrid {
