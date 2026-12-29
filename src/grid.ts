@@ -22,14 +22,26 @@ export const PATTERN_KEYS: Record<IdenticonRow, number> = {
   xxxxx: 7,
 };
 
-const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{8}$/;
+const HEX_6_REGEX = /^#[0-9a-fA-F]{6}$/;
+const HEX_8_REGEX = /^#[0-9a-fA-F]{8}$/;
+
+export function normalizeHex(hex: string): string {
+  const lower = hex.toLowerCase();
+  if (HEX_6_REGEX.test(lower)) {
+    return `${lower}ff`;
+  }
+  if (HEX_8_REGEX.test(lower)) {
+    return lower;
+  }
+  throw new Error(`Invalid hex color: "${hex}"`);
+}
 
 export function normalizeGrid(grid: IdenticonGrid): IdenticonGrid {
   if (
     grid.rows.length !== 5 ||
     grid.rows.some((r) => !(r in PATTERN_KEYS)) ||
-    !HEX_COLOR_REGEX.test(grid.fg) ||
-    !HEX_COLOR_REGEX.test(grid.bg)
+    !HEX_8_REGEX.test(grid.fg) ||
+    !HEX_8_REGEX.test(grid.bg)
   ) {
     throw new Error('Malformed IdenticonGrid structure or RGBA hex colors');
   }

@@ -6,3 +6,5 @@ export interface IdenticonGrid {
   fg: string;
   bg: string;
 }
+
+export type IdenticonToken = string & { readonly __brand: 'IdenticonToken' };
