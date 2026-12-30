@@ -1,5 +1,11 @@
 # Changelog
 
+### v2.0.0
+
+- Added SVG output methods
+- Changed `.fromDataUri()` to `.fromPngDataUri()`
+- Changed `.toDataUri()` to `.toPngDataUri()`
+
 ### v1.0.2
 
 - Updated README to include HTTP API
