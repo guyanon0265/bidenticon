@@ -42,8 +42,8 @@ function render() {
   gridEl.innerHTML = items
     .map(({ label, rawToken, icon }) => {
       const proper = icon.toToken();
-      const uri = icon.toDataUri(128);
-      const lossless = Identicon.fromDataUri(uri).toToken();
+      const uri = icon.toPngDataUri(128);
+      const lossless = Identicon.fromPngDataUri(uri).toToken();
 
       const valid = isValidToken(rawToken);
       const wasProper = isProperToken(rawToken);

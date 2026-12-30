@@ -8,7 +8,7 @@ function render() {
     const token = icon.toToken();
     return `
       <div class="card">
-        <img src="${icon.toDataUri(128)}" width="128" height="128" alt="${token}" />
+        <img src="${icon.toPngDataUri(128)}" width="128" height="128" alt="${token}" />
         <div><strong>${token}</strong></div>
       </div>
     `;
