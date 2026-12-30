@@ -1,5 +1,9 @@
 # Changelog
 
+### v2.0.1
+
+- Removed unused dependency
+
 ### v2.0.0
 
 - Added SVG output methods
