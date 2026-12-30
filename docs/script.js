@@ -24,7 +24,7 @@ function updateBreakdown(token) {
 function render(icon, updateToken = true) {
   currentIcon = icon;
   const token = icon.toToken();
-  avatar.src = icon.toSvgDataUri(256);
+  avatar.src = icon.toPngDataUri(256);
   if (updateToken) tokenInput.value = token;
   updateBreakdown(token);
   status.textContent = '';
