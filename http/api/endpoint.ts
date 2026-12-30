@@ -14,15 +14,22 @@ export default {
     const random = url.searchParams.has('random');
     const seed = url.searchParams.get('seed');
     const token = url.searchParams.get('token');
+    const format = url.searchParams.get('format') ?? 'png';
 
     if (!random && !seed && !token) {
-      return new Response('Provide args random, seed, or token', {
+      return new Response('Provide args: random, seed, or token', {
         status: 400,
       });
     }
 
-    const rawSize = Number(url.searchParams.get('size')) || 128;
-    const size = Math.min(Math.max(rawSize, 5), 1024);
+    if (format !== 'png' && format !== 'svg') {
+      return new Response('Invalid format (expected PNG or SVG)', {
+        status: 400,
+      });
+    }
+
+    const raw = Math.trunc(Number(url.searchParams.get('size'))) || 128;
+    const size = Math.min(Math.max(raw, 5), format === 'svg' ? 4096 : 1024);
 
     try {
       const identicon = random
@@ -31,15 +38,26 @@ export default {
           ? Identicon.fromToken(token)
           : Identicon.fromSeed(seed as string);
 
-      const bytes = new Uint8Array(identicon.toPng(size));
+      const cacheControl = random
+        ? 'no-store'
+        : 'public, max-age=31536000, immutable';
 
+      if (format === 'svg') {
+        return new Response(identicon.toSvg(size), {
+          headers: {
+            'Content-Type': 'image/svg+xml',
+            'X-Content-Type-Options': 'nosniff',
+            'Cache-Control': cacheControl,
+          },
+        });
+      }
+
+      const bytes = new Uint8Array(identicon.toPng(size));
       return new Response(bytes, {
         headers: {
           'Content-Type': 'image/png',
           'X-Content-Type-Options': 'nosniff',
-          'Cache-Control': random
-            ? 'no-store'
-            : 'public, max-age=31536000, immutable',
+          'Cache-Control': cacheControl,
         },
       });
     } catch {
