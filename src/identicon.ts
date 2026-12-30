@@ -1,5 +1,6 @@
 import { normalizeGrid } from './grid.js';
 import { dataUriToGrid, gridToDataUri, gridToPng, pngToGrid } from './png.js';
+import { gridToSvg, gridToSvgDataUri } from './svg.js';
 import { gridToToken, seedToGrid, tokenToGrid } from './token.js';
 import type { IdenticonGrid, IdenticonToken } from './types.js';
 
@@ -29,4 +30,6 @@ export class Identicon {
   toToken = (): IdenticonToken => gridToToken(this.grid);
   toPng = (size = 256): Uint8Array => gridToPng(this.grid, size);
   toDataUri = (size = 256): string => gridToDataUri(this.grid, size);
+  toSvg = (size = 256): string => gridToSvg(this.grid, size);
+  toSvgDataUri = (size = 256): string => gridToSvgDataUri(this.grid, size);
 }
