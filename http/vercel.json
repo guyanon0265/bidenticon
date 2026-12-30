@@ -1,16 +1,16 @@
 {
   "rewrites": [
     {
-      "source": "/random.png",
-      "destination": "/api/endpoint?random"
+      "source": "/random.:format(png|svg)",
+      "destination": "/api/endpoint?random&format=:format"
     },
     {
-      "source": "/token/:token.png",
-      "destination": "/api/endpoint?token=:token"
+      "source": "/token/:token.:format(png|svg)",
+      "destination": "/api/endpoint?token=:token&format=:format"
     },
     {
-      "source": "/:seed.png",
-      "destination": "/api/endpoint?seed=:seed"
+      "source": "/:seed.:format(png|svg)",
+      "destination": "/api/endpoint?seed=:seed&format=:format"
     }
   ]
 }
