@@ -41,11 +41,15 @@ A DataURI format is available for use in web development:
 
 Query the endpoint `https://bidenticon-http.vercel.app` with the following paths:
 
-| Path                 | Generates            |
-| :------------------- | :------------------- |
-| `/random.png`        | random on reload     |
-| `/token/[token].png` | from the given token |
-| `/[seed].png`        | from the given seed  |
+| Path                      | Generates            |
+| :------------------------ | :------------------- |
+| `/random.[format]`        | random on reload     |
+| `/token/[token].[format]` | from the given token |
+| `/[seed].[format]`        | from the given seed  |
+
+Valid formats: `.png`, `.svg`
+
+Additional parameters: `?size=`
 
 ---
 
