@@ -66,12 +66,12 @@ export function pngToGrid(bytes: Uint8Array): IdenticonGrid {
   return normalizeGrid({ rows, fg, bg });
 }
 
-export function gridToDataUri(grid: IdenticonGrid, size = 256): string {
+export function gridToPngDataUri(grid: IdenticonGrid, size = 256): string {
   const bytes = gridToPng(grid, size);
   return `${PNG_DATA_URI_PREFIX}${bytes.toBase64()}`;
 }
 
-export function dataUriToGrid(uri: string): IdenticonGrid {
+export function pngDataUriToGrid(uri: string): IdenticonGrid {
   if (!uri.startsWith(PNG_DATA_URI_PREFIX)) {
     throw new Error('Invalid PNG data URI');
   }

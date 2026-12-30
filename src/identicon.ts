@@ -1,5 +1,10 @@
 import { normalizeGrid } from './grid.js';
-import { dataUriToGrid, gridToDataUri, gridToPng, pngToGrid } from './png.js';
+import {
+  gridToPng,
+  gridToPngDataUri,
+  pngDataUriToGrid,
+  pngToGrid,
+} from './png.js';
 import { gridToSvg, gridToSvgDataUri } from './svg.js';
 import { gridToToken, seedToGrid, tokenToGrid } from './token.js';
 import type { IdenticonGrid, IdenticonToken } from './types.js';
@@ -18,8 +23,8 @@ export class Identicon {
     new Identicon(tokenToGrid(token));
   static fromPng = (bytes: Uint8Array): Identicon =>
     new Identicon(pngToGrid(bytes));
-  static fromDataUri = (uri: string): Identicon =>
-    new Identicon(dataUriToGrid(uri));
+  static fromPngDataUri = (uri: string): Identicon =>
+    new Identicon(pngDataUriToGrid(uri));
   static random = (): Identicon => Identicon.fromSeed(crypto.randomUUID());
 
   toGrid = (): IdenticonGrid => ({
@@ -29,7 +34,7 @@ export class Identicon {
   });
   toToken = (): IdenticonToken => gridToToken(this.grid);
   toPng = (size = 256): Uint8Array => gridToPng(this.grid, size);
-  toDataUri = (size = 256): string => gridToDataUri(this.grid, size);
+  toPngDataUri = (size = 256): string => gridToPngDataUri(this.grid, size);
   toSvg = (size = 256): string => gridToSvg(this.grid, size);
   toSvgDataUri = (size = 256): string => gridToSvgDataUri(this.grid, size);
 }
