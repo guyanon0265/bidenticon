@@ -191,9 +191,6 @@ importers:
       '@sindresorhus/fnv1a':
         specifier: ^4.0.0
         version: 4.0.0
-      fast-xml-parser:
-        specifier: ^5.12.2
-        version: 5.12.2
       image-js:
         specifier: ^1.7.1
         version: 1.7.1(debug@4.4.3)
