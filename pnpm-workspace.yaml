@@ -7,3 +7,4 @@ minimumReleaseAgeExclude:
   - bidenticon@1.0.1
 overrides:
   is-any-array: 2.0.1
+ignoreWorkspaceRootCheck: true
