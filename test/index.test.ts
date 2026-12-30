@@ -7,7 +7,7 @@ test('seed and random conversion to URI and back', () => {
     const icon = Identicon.fromSeed(seed);
     assert.ok(isProperToken(icon.toToken()));
     assert.equal(
-      Identicon.fromDataUri(icon.toDataUri(64)).toToken(),
+      Identicon.fromPngDataUri(icon.toPngDataUri(64)).toToken(),
       icon.toToken()
     );
   }
@@ -25,6 +25,10 @@ test('normalization edge cases', () => {
   assert.deepEqual(
     Identicon.fromToken(proper).toPng(32),
     Identicon.fromToken(inverted).toPng(32)
+  );
+  assert.equal(
+    Identicon.fromToken(proper).toSvg(32),
+    Identicon.fromToken(inverted).toSvg(32)
   );
 
   assert.equal(
