@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://guyanon0265.github.io/bidenticon/",
+      "permanent": false
+    },
+    {
+      "source": "/gallery",
+      "destination": "https://guyanon0265.github.io/bidenticon/gallery/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/random.:format(png|svg)",
