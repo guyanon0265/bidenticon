@@ -19,7 +19,6 @@
   "linter": {
     "enabled": true,
     "domains": {
-      // JS: "recommended"
       "project": "none"
     },
     "rules": {
@@ -27,9 +26,7 @@
       "correctness": {
         "noUnusedVariables": "warn",
         "noUnusedFunctionParameters": "warn",
-        // JS: "error"
         "noUndeclaredVariables": "off",
-        // JS: "error"
         "noUnresolvedImports": "off",
         "useImportExtensions": {
           "level": "error",
@@ -41,6 +38,19 @@
       }
     }
   },
+  "overrides": [
+    {
+      "includes": ["**/*.{js,jsx,cjs,mjs}"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUndeclaredVariables": "error",
+            "noUnresolvedImports": "error"
+          }
+        }
+      }
+    }
+  ],
   "javascript": {
     "formatter": {
       "quoteStyle": "single",
