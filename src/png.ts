@@ -16,7 +16,10 @@ function rgbaToHex(rgba: Rgba): string {
   return `#${rgba.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
 }
 
-export function gridToPng(grid: IdenticonGrid, size = 256): Uint8Array {
+export function gridToPng(
+  grid: IdenticonGrid,
+  size = 256
+): Uint8Array<ArrayBuffer> {
   if (!Number.isInteger(size) || size <= 0) {
     throw new Error(`Invalid PNG size: ${size}`);
   }
@@ -38,7 +41,7 @@ export function gridToPng(grid: IdenticonGrid, size = 256): Uint8Array {
     interpolationType: 'nearest',
   });
 
-  return encodePng(img);
+  return encodePng(img) as Uint8Array<ArrayBuffer>;
 }
 
 export function pngToGrid(bytes: Uint8Array): IdenticonGrid {

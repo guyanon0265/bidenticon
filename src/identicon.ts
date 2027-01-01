@@ -33,7 +33,7 @@ export class Identicon {
     bg: this.grid.bg,
   });
   toToken = (): IdenticonToken => gridToToken(this.grid);
-  toPng = (size = 256): Uint8Array => gridToPng(this.grid, size);
+  toPng = (size = 256): Uint8Array<ArrayBuffer> => gridToPng(this.grid, size);
   toPngDataUri = (size = 256): string => gridToPngDataUri(this.grid, size);
   toSvg = (size = 256): string => gridToSvg(this.grid, size);
   toSvgDataUri = (size = 256): string => gridToSvgDataUri(this.grid, size);
