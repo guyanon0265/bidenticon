@@ -45,7 +45,7 @@ Query the endpoint `https://bidenticon-http.vercel.app` with the following paths
 | :------------------------ | :------------------- |
 | `/random.[format]`        | random on reload     |
 | `/token/[token].[format]` | from the given token |
-| `/[seed].[format]`        | from the given seed  |
+| `/seed/[seed].[format]`   | from the given seed  |
 
 Valid formats: `.png`, `.svg`
 

@@ -1,5 +1,9 @@
 # Changelog
 
+### v2.0.2
+
+- Updated README regarding HTTP API path change to `/seed/[seed].[format]`
+
 ### v2.0.1
 
 - Removed unused dependency

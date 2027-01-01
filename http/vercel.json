@@ -21,7 +21,7 @@
       "destination": "/api/endpoint?token=:token&format=:format"
     },
     {
-      "source": "/:seed.:format(png|svg)",
+      "source": "/seed/:seed*.:format(png|svg)",
       "destination": "/api/endpoint?seed=:seed&format=:format"
     }
   ]
