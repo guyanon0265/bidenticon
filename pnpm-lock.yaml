@@ -208,8 +208,8 @@ importers:
   http:
     dependencies:
       bidenticon:
-        specifier: ^2.0.1
-        version: 2.0.1(debug@4.4.3)
+        specifier: ^2.0.2
+        version: 2.0.2(debug@4.4.3)
 
 packages:
 
@@ -419,8 +419,8 @@ packages:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
     engines: {node: '>= 14'}
 
-  bidenticon@2.0.1:
-    resolution: {integrity: sha512-FkRjI0OIhLefGuBpyVTsfZW6iM/Ws2mNzqxAD2PvwAfX8CKmZvJlVKCG1Ekaa5LQwqMNB3k51OM2TVeoq5pOfQ==}
+  bidenticon@2.0.2:
+    resolution: {integrity: sha512-GTW7aWd/pPM41WDn8Lj+b9wgVxl3Qp5PhmpYhrMDckHrorVMwB4m6GWNBvubr58vehQRCxf7W5wpG+/YzZYyWQ==}
 
   binary-search@1.3.6:
     resolution: {integrity: sha512-nbE1WxOTTrUWIfsfZ4aHGYu5DOuNkbxGokjV6Z2kxfJK3uaAb8zNK1muzOeipoLHZjInT4Br88BHpzevc681xA==}
@@ -719,7 +719,7 @@ snapshots:
   agent-base@7.1.4:
     optional: true
 
-  bidenticon@2.0.1(debug@4.4.3):
+  bidenticon@2.0.2(debug@4.4.3):
     dependencies:
       '@sindresorhus/fnv1a': 4.0.0
       image-js: 1.7.1(debug@4.4.3)

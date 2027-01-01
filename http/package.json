@@ -5,6 +5,6 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
-    "bidenticon": "^2.0.1"
+    "bidenticon": "^2.0.2"
   }
 }
