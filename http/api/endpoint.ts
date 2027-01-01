@@ -79,10 +79,13 @@ export default {
       const headers = new Headers({
         'Content-Type': format === 'svg' ? 'image/svg+xml' : 'image/png',
         'X-Content-Type-Options': 'nosniff',
+        'Content-Security-Policy': "default-src 'none'; sandbox",
+        'Content-Disposition': `inline; filename="identicon.${format}"`,
         'Access-Control-Allow-Origin': '*',
+        'Cross-Origin-Resource-Policy': 'cross-origin',
         'Cache-Control': random
           ? 'no-store'
-          : 'public, max-age=31536000, immutable',
+          : 'public, max-age=31536000, s-maxage=31536000, immutable',
       });
 
       if (req.method === 'HEAD') {
