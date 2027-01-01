@@ -5,19 +5,38 @@ const MIN_SIZE = 5;
 const MAX_PNG_SIZE = 1024;
 const MAX_SVG_SIZE = 4096;
 
+const ALLOW_METHODS = 'GET, HEAD, OPTIONS';
+
 const errorHeaders = {
   'Content-Type': 'text/plain; charset=utf-8',
   'X-Content-Type-Options': 'nosniff',
   'Access-Control-Allow-Origin': '*',
+  'Cross-Origin-Resource-Policy': 'cross-origin',
   'Cache-Control': 'no-store',
 };
 
 export default {
   fetch(req: Request): Response {
+    if (req.method === 'OPTIONS') {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          Allow: ALLOW_METHODS,
+          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Methods': ALLOW_METHODS,
+          'Access-Control-Allow-Headers':
+            req.headers.get('Access-Control-Request-Headers') ?? '*',
+          'Access-Control-Max-Age': '86400',
+          'Cross-Origin-Resource-Policy': 'cross-origin',
+          Vary: 'Access-Control-Request-Headers',
+        },
+      });
+    }
+
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       return new Response('Method Not Allowed', {
         status: 405,
-        headers: { ...errorHeaders, Allow: 'GET, HEAD' },
+        headers: { Allow: ALLOW_METHODS, ...errorHeaders },
       });
     }
 
