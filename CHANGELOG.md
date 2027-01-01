@@ -3,6 +3,7 @@
 ### v2.0.2
 
 - `.toPng()` now specifically returns `Uint8Array<ArrayBuffer>`
+- Used previously unused `normalizeHex()` method
 - Updated README regarding HTTP API path change to `/seed/[seed].[format]`
 
 ### v2.0.1

@@ -22,32 +22,23 @@ export const PATTERN_KEYS: Record<IdenticonRow, number> = {
   xxxxx: 7,
 };
 
-const HEX_6_REGEX = /^#[0-9a-fA-F]{6}$/;
-const HEX_8_REGEX = /^#[0-9a-fA-F]{8}$/;
+const HEX_REGEX = /^#[0-9a-f]{6}([0-9a-f]{2})?$/;
 
 export function normalizeHex(hex: string): string {
   const lower = hex.toLowerCase();
-  if (HEX_6_REGEX.test(lower)) {
-    return `${lower}ff`;
+  if (!HEX_REGEX.test(lower)) {
+    throw new Error(`Invalid hex color: "${hex}"`);
   }
-  if (HEX_8_REGEX.test(lower)) {
-    return lower;
-  }
-  throw new Error(`Invalid hex color: "${hex}"`);
+  return lower.length === 7 ? `${lower}ff` : lower;
 }
 
 export function normalizeGrid(grid: IdenticonGrid): IdenticonGrid {
-  if (
-    grid.rows.length !== 5 ||
-    grid.rows.some((r) => !(r in PATTERN_KEYS)) ||
-    !HEX_8_REGEX.test(grid.fg) ||
-    !HEX_8_REGEX.test(grid.bg)
-  ) {
-    throw new Error('Malformed IdenticonGrid structure or RGBA hex colors');
+  if (grid.rows.length !== 5 || grid.rows.some((r) => !(r in PATTERN_KEYS))) {
+    throw new Error('Malformed IdenticonGrid structure');
   }
 
-  const fg = grid.fg.toLowerCase();
-  const bg = grid.bg.toLowerCase();
+  const fg = normalizeHex(grid.fg);
+  const bg = normalizeHex(grid.bg);
   const isAllEmpty = grid.rows.every((r) => r === 'ooooo');
   const isAllFull = grid.rows.every((r) => r === 'xxxxx');
 
