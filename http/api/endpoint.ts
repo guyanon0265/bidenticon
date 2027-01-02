@@ -98,7 +98,9 @@ export default {
       const headers = new Headers({
         'Content-Type': format === 'svg' ? 'image/svg+xml' : 'image/png',
         'X-Content-Type-Options': 'nosniff',
-        'Content-Security-Policy': "default-src 'none'; sandbox",
+        ...(format === 'svg' && {
+          'Content-Security-Policy': "default-src 'none'; sandbox",
+        }),
         'Content-Disposition': `inline; filename="identicon.${format}"`,
         'Access-Control-Allow-Origin': '*',
         'Cross-Origin-Resource-Policy': 'cross-origin',
